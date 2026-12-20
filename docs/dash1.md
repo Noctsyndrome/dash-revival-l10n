@@ -14,8 +14,11 @@ Only the unmodified **PlayStation 1 Japanese Redump two-track BIN/CUE** dump of 
 - Keep a backup of your original disc files. The patcher does not modify source files in place.
 - Reserve at least **600 MB** of free disk space.
 - Verify the downloaded patch archive against `SHA256SUMS.txt` on the Releases page.
+- A Simplified Chinese guide (`README.md`) is also bundled inside the extracted patch archive.
 
 ## Windows Usage
+
+`dash1-zh-patcher.exe` is a console tool (no GUI window), but drag-and-drop and double-click work without typing commands:
 
 1. Extract the entire patch archive to a plain local directory (do not run directly from inside the zip, a symlink/junction, or a cloud placeholder folder).
 2. Drag your original disc folder, `.cue` file, or Track 1 `.bin` onto `dash1-zh-patcher.exe` (or double-click the executable, drag the path into the console, and press Enter).
@@ -25,6 +28,18 @@ Only the unmodified **PlayStation 1 Japanese Redump two-track BIN/CUE** dump of 
    ```powershell
    .\dash1-zh-patcher.exe --input "D:\PS1\DASH1-JP" --output "D:\PS1\DASH1-ZH"
    ```
+
+- Because the executable is unsigned, Windows SmartScreen may show a warning on first run. Verify the archive against `SHA256SUMS.txt`, then click **More info** -> **Run anyway** (or build from the included `source/` directory).
+
+## macOS & Linux
+
+The patch archive includes zero-dependency Rust source (`source/`). With a stable Rust toolchain and system linker installed, build and run offline from the extracted folder:
+
+```sh
+cargo test --locked --offline --manifest-path source/Cargo.toml
+cargo build --release --locked --offline --manifest-path source/Cargo.toml
+./source/target/release/dash1-zh-patcher --package . --input "/path/to/DASH1-JP" --output "/path/to/DASH1-ZH"
+```
 
 ## Playing
 
