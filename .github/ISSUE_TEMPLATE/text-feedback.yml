@@ -1,0 +1,52 @@
+name: Text / Layout / Subtitle Feedback
+description: Report a typo, untranslated string, term mismatch, overflow, or subtitle sync issue
+title: "[Text] "
+labels: ["translation"]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Title
+      options:
+        - DASH 1 (SLPS-01141)
+        - DASH 2 (SLPS-02711)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Typo / Mistranslation
+        - Untranslated Japanese text
+        - Terminology inconsistency
+        - Layout / Alignment / Overflow
+        - Voice subtitle sync (early / late / missing)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Patch version
+      placeholder: e.g. preview-1
+    validations:
+      required: true
+  - type: input
+    id: scene
+    attributes:
+      label: Scene / Chapter / Speaker
+      placeholder: e.g. Kattelox Island shop / Opening cutscene
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Current text and suggested fix
+      placeholder: Note the current text and suggested revision. For subtitle sync issues, estimate how early or late it appears.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (recommended)
+      placeholder: Drag and drop screenshots here.

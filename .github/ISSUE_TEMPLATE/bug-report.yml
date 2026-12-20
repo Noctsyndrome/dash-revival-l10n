@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a crash, black screen, freeze, texture glitch, or patcher error
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Title
+      options:
+        - DASH 1 (SLPS-01141)
+        - DASH 2 (SLPS-02711)
+        - Patcher
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Patch version
+      placeholder: e.g. preview-1
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform / Emulator / Core
+      placeholder: e.g. DuckStation 0.1 / SwanStation / KPA (PCSX-ReARMed)
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location / Scene
+      placeholder: e.g. Opening ruin gate / Options menu / Patching step
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description and steps to reproduce
+      placeholder: Describe what happened, what was expected, and how to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Logs (optional)
+      placeholder: Drag and drop screenshots or paste logs here.

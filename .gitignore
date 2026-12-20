@@ -1,0 +1,13 @@
+*.bin
+*.cue
+*.iso
+*.chd
+*.img
+*.mdf
+*.mds
+*.zip
+*.7z
+*.vcdiff
+*.xdelta
+.DS_Store
+Thumbs.db
